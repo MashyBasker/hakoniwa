@@ -34,7 +34,7 @@ jobs:
           go-version-file: go.mod
       - name: Kernel modules for netem and nftables
         run: |
-                    sudo modprobe -a veth bridge nf_tables
+          sudo modprobe -a veth bridge nf_tables
           if sudo modprobe sch_netem; then
             echo "sch_netem available"
           else
