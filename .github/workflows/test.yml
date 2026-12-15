@@ -34,9 +34,16 @@ jobs:
           go-version-file: go.mod
       - name: Kernel modules for netem and nftables
         run: |
-          sudo apt-get update
-          sudo apt-get install -y linux-modules-extra-$(uname -r)
-          sudo modprobe sch_netem nf_tables veth bridge
+                    sudo modprobe -a veth bridge nf_tables
+          if sudo modprobe sch_netem; then
+            echo "sch_netem available"
+          else
+            sudo apt-get update
+            sudo apt-get install -y "linux-modules-extra-$(uname -r)" \
+              && sudo modprobe sch_netem \
+              || echo "::warning::sch_netem not available on kernel $(uname -r); netem tests will fail"
+          fi
+
       - name: Root tests
         env:
           HAKONIWA_REQUIRE_ROOT: "1"
