@@ -22,4 +22,3 @@ func requireRoot(t *testing.T) {
 func TestRunsAsRoot(t *testing.T) {
 	requireRoot(t)
 }
-
