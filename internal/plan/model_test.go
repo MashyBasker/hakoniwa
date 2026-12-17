@@ -2,8 +2,8 @@ package plan
 
 import (
 	"fmt"
-	"testing"
 	"slices"
+	"testing"
 )
 
 func TestKindStrings(t *testing.T) {
@@ -64,7 +64,6 @@ func TestModelNetwork(t *testing.T) {
 	}
 }
 
-
 func TestModelMembers(t *testing.T) {
 	m := Model{
 		Networks: []Net{{Name: "home"}, {Name: "internet"}},
@@ -90,5 +89,3 @@ func TestModelMembers(t *testing.T) {
 		t.Errorf("members(nope) = %v, want empty", got)
 	}
 }
-
-

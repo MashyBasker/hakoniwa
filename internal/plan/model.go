@@ -59,7 +59,6 @@ func (k NodeKind) String() string {
 	}
 }
 
-
 // stringify NAT kinds
 func (k NATKind) String() string {
 	switch k {
@@ -80,7 +79,7 @@ func (m Model) network(name string) *Net {
 		}
 	}
 
-	return nil	
+	return nil
 }
 
 // find a node by name
@@ -89,10 +88,9 @@ func (m Model) node(name string) *Node {
 		if node.Name == name {
 			return &node
 		}
-	} 
+	}
 	return nil
 }
-
 
 // return all node names that are present in a network
 // routers first, hosts second
@@ -110,4 +108,3 @@ func (m Model) members(net string) []Node {
 	}
 	return append(routers, hosts...)
 }
-
