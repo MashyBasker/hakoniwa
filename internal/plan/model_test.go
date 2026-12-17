@@ -25,6 +25,28 @@ func TestKindStrings(t *testing.T) {
 	}
 }
 
+func TestModelNode(t *testing.T) {
+	m := Model{Nodes: []Node{
+		{Name: "alice", Kind: KindHost, Nets: []string{"home"}},
+		{Name: "gw", Kind: KindRouter, Nets: []string{"home", "internet"}},
+		{Name: "gw", Kind: KindHost, Nets: []string{"office"}}, // duplicate: first one wins
+	}}
+
+	n := m.node("gw")
+
+	if n == nil || n.Kind != KindRouter || len(n.Nets) != 2 {
+		t.Errorf(`node("gw") = %+v; want the router with 2 networks, true`, n)
+	}
+
+	n = m.node("alice")
+	if n == nil || n.Kind != KindHost {
+		t.Errorf(`node("alice") = %+v; want the host, true`, n)
+	}
+	if m.node("nope") != nil {
+		t.Error(`node("nope") found something; want false`)
+	}
+}
+
 func TestModelNetwork(t *testing.T) {
 	m := Model{Networks: []Net{
 		{Name: "home", MTU: 1500},
@@ -68,3 +90,5 @@ func TestModelMembers(t *testing.T) {
 		t.Errorf("members(nope) = %v, want empty", got)
 	}
 }
+
+
