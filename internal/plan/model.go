@@ -73,7 +73,7 @@ func (k NATKind) String() string {
 }
 
 // find a network by name
-func (m Model) network(name string) *Net {
+func (m Model) _network(name string) *Net {
 	for _, net := range m.Networks {
 		if net.Name == name {
 			return &net
@@ -84,7 +84,7 @@ func (m Model) network(name string) *Net {
 }
 
 // find a node by name
-func (m Model) node(name string) *Node {
+func (m Model) _node(name string) *Node {
 	for _, node := range m.Nodes {
 		if node.Name == name {
 			return &node
@@ -96,7 +96,7 @@ func (m Model) node(name string) *Node {
 
 // return all node names that are present in a network
 // routers first, hosts second
-func (m Model) members(net string) []Node {
+func (m Model) _members(net string) []Node {
 	var routers, hosts []Node
 	for _, node := range m.Nodes {
 		if slices.Contains(node.Nets, net) {
