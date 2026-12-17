@@ -21,8 +21,8 @@ func TestValidationError(t *testing.T) {
 	}
 
 	want := "hakoniwa: invalid topology:\n" +
-		"  - node \"alice\" declared twice\n" +
-		"  - node \"carol\" is not on any network"
+		" - node \"alice\" declared twice\n" +
+		" - node \"carol\" is not on any network"
 	if err.Error() != want {
 		t.Errorf("Error() =\n%s\nwant\n%s", err.Error(), want)
 	}
